@@ -1,0 +1,418 @@
+/* ============================================
+   ESTILOS PERSONALIZADOS - TIRTIR LANDING PAGE
+   ============================================
+   Paleta: rojo (marca/acentos) - rosa claro (apoyo/fondos suaves)
+   - blanco (base) - negro (texto)
+   Tipografía: Fraunces (títulos, con carácter) + Inter (texto, limpia)
+*/
+
+:root {
+  --color-red: #99232f;
+  --color-red-dark: #A11F2C;
+  --color-pink: #F6D9DC;
+  --color-pink-soft: #FBEAEC;
+  --color-white: #FFFFFF;
+  --color-cream: #FFF9F8;
+  --color-black: #1B1B1B;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-lg: 1.5rem;
+  --radius-md: 1.25rem;
+
+  --shadow-soft: 0 10px 30px rgba(27, 27, 27, 0.08);
+  --shadow-strong: 0 18px 45px rgba(198, 42, 58, 0.18);
+}
+
+/* ===== BASE ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-black);
+  background-color: var(--color-cream);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Glow de fondo: manchas de color difuminadas y fijas detrás de todo el contenido */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  left: -120px;
+  background: var(--color-pink);
+  opacity: 0.55;
+}
+
+body::after {
+  width: 520px;
+  height: 520px;
+  bottom: -160px;
+  right: -140px;
+  background: var(--color-red);
+  opacity: 0.16;
+}
+
+@media (max-width: 768px) {
+  body::before { width: 260px; height: 260px; }
+  body::after  { width: 300px; height: 300px; }
+}
+
+/* ===== TIPOGRAFÍA ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-black);
+  letter-spacing: 0.2px;
+}
+
+h1 { font-weight: 600; }
+h2 { font-weight: 600; }
+
+p, span, a, li, label, input, textarea, button {
+  font-family: var(--font-body);
+}
+
+.lead, .text-muted {
+  color: #5b5755 !important;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--color-black) !important;
+}
+
+.navbar .nav-link {
+  color: var(--color-black);
+  font-weight: 500;
+  position: relative;
+  margin: 0 0.35rem;
+  padding-bottom: 0.4rem !important;
+  transition: color 0.25s ease;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-red);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+/* Hover normal + estado activo */
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--color-red);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  width: 65%;
+}
+
+/* ===== BOTONES ===== */
+.btn-dark {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-white);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-dark:hover {
+  background-color: var(--color-red-dark);
+  border-color: var(--color-red-dark);
+}
+
+.btn-outline-dark {
+  color: var(--color-red);
+  border-color: var(--color-red);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-white);
+}
+
+/* ===== HERO ===== */
+#hero .badge {
+  background-color: var(--color-pink);
+  color: var(--color-red);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0.5rem 1rem;
+}
+
+/* --- Composición visual detrás de la foto del producto --- */
+.hero-visual {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-shape-1 {
+  width: 70%;
+  aspect-ratio: 1 / 1;
+  top: -8%;
+  right: -10%;
+  background: var(--color-pink);
+  filter: blur(10px);
+  opacity: 0.8;
+}
+
+.hero-shape-2 {
+  width: 45%;
+  aspect-ratio: 1 / 1;
+  bottom: -10%;
+  left: -8%;
+  background: var(--color-red);
+  filter: blur(30px);
+  opacity: 0.18;
+}
+
+.hero-image {
+  position: relative;
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Tarjetita flotante con el rating, superpuesta a la foto */
+.hero-chip {
+  position: absolute;
+  z-index: 2;
+  bottom: -1.25rem;
+  left: 1.5rem;
+  background-color: var(--color-white);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  box-shadow: var(--shadow-strong);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+@media (max-width: 575px) {
+  .hero-chip {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -1rem;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- Entrada del texto del hero (fade + slide up, en cascada) --- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.fade-up-1 { animation-delay: 0.05s; }
+.fade-up-2 { animation-delay: 0.2s; }
+.fade-up-3 { animation-delay: 0.35s; }
+.fade-up-4 { animation-delay: 0.5s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image, .hero-chip, .hero-ring {
+    animation: none;
+  }
+  .fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== SOMBRAS GENERALES EN IMÁGENES Y DIVS (coherencia visual) ===== */
+img.rounded-4 {
+  box-shadow: var(--shadow-soft);
+}
+
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-strong);
+}
+
+.card-img-top {
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+/* ===== CARRUSEL ===== */
+.carousel {
+  box-shadow: var(--shadow-soft);
+}
+
+.carousel-indicators [data-bs-target] {
+  background-color: var(--color-red);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: var(--color-red);
+  border-radius: 50%;
+  padding: 1.1rem;
+  background-size: 50%;
+}
+
+.carousel-caption h5 {
+  color: var(--color-white);
+}
+
+/* ===== SECCIÓN NOSOTROS ===== */
+#nosotros .bi-check-circle-fill {
+  color: var(--color-red);
+}
+
+/* ===== FORMULARIO DE CONTACTO ===== */
+#contacto form {
+  background-color: var(--color-white);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.form-control {
+  border-color: #e7d8d9;
+}
+
+.form-control:focus {
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 0.2rem rgba(198, 42, 58, 0.15);
+}
+
+/* ===== MODALES DE TONALIDADES ===== */
+.modal-content {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-strong);
+}
+
+.badge.bg-danger {
+  background-color: var(--color-red) !important;
+}
+
+.text-danger {
+  color: var(--color-red) !important;
+}
+
+.text-warning {
+  color: var(--color-red) !important; /* estrellas en tono rojo, como en Tirtir */
+}
+
+/* Swatches de color */
+.color-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.color-swatch.selected {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+.color-swatch.sold-out {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.color-swatch.sold-out::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  height: 1px;
+  background: var(--color-black);
+  transform: rotate(-45deg);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+footer h5 {
+  color: var(--color-white);
+}
+
+footer a {
+  color: var(--color-pink);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+footer a:hover {
+  color: var(--color-red);
+}
+
+footer hr {
+  border-color: rgba(255, 255, 255, 0.15);
+}
